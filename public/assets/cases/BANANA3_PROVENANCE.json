@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0",
+  "engine": "banana3 / Nano Banana (Antigravity native generate_image)",
+  "primaryMaterial": {
+    "code": "ONA1207",
+    "name": "Nabasco 8040 – Biobased Facade",
+    "referenceImage": "public/assets/materials/ONA1207_nabasco.jpg"
+  },
+  "linkedExperienceScale": {
+    "draftRestored": true,
+    "sensorial": {
+      "visualSmoothRough": 6,
+      "visualGlossyMatte": 5,
+      "visualLightHeavy": 4,
+      "tactileSoftHard": 6,
+      "tactileWarmCold": 4,
+      "tactileFlexibleRigid": 6,
+      "auditorySilentResonant": 2,
+      "olfactoryScentlessScented": 1
+    },
+    "interpretive": {
+      "culturalTraditionalModern": 6,
+      "culturalEasternWestern": 4,
+      "culturalNaturalArtificial": 2,
+      "emotionalColdWarm": 5,
+      "emotionalSeriousPlayful": 3,
+      "emotionalSimpleComplex": 3,
+      "symbolicLuxuriousPlain": 3,
+      "symbolicUniqueOrdinary": 2,
+      "symbolicDurableFleeting": 2
+    },
+    "affective": {
+      "selectedEmotions": ["trust", "curiosity"],
+      "trust": {
+        "intensity": 6,
+        "valence": 3,
+        "fromDraft": true
+      },
+      "curiosity": {
+        "intensity": 4,
+        "valence": 2
+      }
+    },
+    "performative": {
+      "selectedActions": ["observe", "touch"],
+      "observe": {
+        "fromDraft": true
+      }
+    }
+  },
+  "canonicalOptimizedPrompt": "sculptural desktop acoustic speaker and ambient table lamp, outer monolithic cylindrical shell crafted directly from Nabasco 8040 dark charcoal-brown biobased reed-mineral composite with organic Voronoi cellular 3D relief texture, satin-matte finish with soft specular ridge highlights, recessed warm 2700K amber architectural light grazing from an inner ring seam, subtle precision-milled dark base, minimalist contemporary industrial design inspired by Braun and Bang & Olufsen, tactile ergonomic rounded top control cap, studio product photography on warm stone gallery plinth, soft architectural side-lighting, 45-degree hero angle, ultra sharp 8K, zero text or logos",
+  "cases": [
+    {
+      "id": "case_01_hero",
+      "title": "方案 A · 主视角仿生声学氛围灯音箱",
+      "localPath": "public/assets/cases/case_01_hero.png",
+      "aspectRatio": "16:9",
+      "referenceImagesUsed": [
+        "public/assets/materials/ONA1207_nabasco.jpg"
+      ],
+      "prompt": "sculptural desktop acoustic speaker and ambient table lamp, outer monolithic cylindrical shell crafted directly from Nabasco 8040 dark charcoal-brown biobased reed-mineral composite with organic Voronoi cellular 3D relief texture matching the provided reference material photograph, satin-matte finish with soft specular ridge highlights, recessed warm 2700K amber architectural light grazing from an inner ring seam, subtle precision-milled dark base, minimalist contemporary industrial design inspired by Braun and Bang & Olufsen, tactile ergonomic rounded top control cap, studio product photography on warm stone gallery plinth, soft architectural side-lighting, 45-degree hero angle, ultra sharp 8K, zero text, zero watermarks, zero logos",
+      "generatedAt": "2026-12-26T18:40:15Z",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1167369,
+      "sha256": "e63aad57fbfb11384235583501265fe1950287cd7b7a51ea3920a64b598252c1"
+    },
+    {
+      "id": "case_02_detail",
+      "title": "方案 B · 胞腔微距材质与声学光缝细节",
+      "localPath": "public/assets/cases/case_02_detail.png",
+      "aspectRatio": "16:9",
+      "referenceImagesUsed": [
+        "public/assets/materials/ONA1207_nabasco.jpg"
+      ],
+      "prompt": "extreme macro industrial design detail photograph of a sculptural desktop acoustic speaker and ambient lamp shell crafted directly from Nabasco 8040 dark charcoal-brown biobased reed-mineral composite matching the provided reference material photograph, showcasing deep molded organic Voronoi cellular 3D relief curves, tactile satin-matte surface sheen with soft specular ridge highlights, precision recessed warm 2700K amber architectural light grazing softly along a chamfered inner acoustic ring joint and dark precision-milled seam, shallow depth of field, studio architectural side-lighting, softly blurred warm stone gallery backdrop, ultra sharp 8K commercial product photography, zero text, zero watermarks, zero logos",
+      "generatedAt": "2026-12-26T18:40:43Z",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1346787,
+      "sha256": "b98d7ac309655e80c627aa58aaa8f6ee3e0b6e870b53b4a296de65ba6274c6b0"
+    },
+    {
+      "id": "case_03_context",
+      "title": "方案 C · 建筑师工作室桌面场景应用",
+      "localPath": "public/assets/cases/case_03_context.png",
+      "aspectRatio": "16:9",
+      "referenceImagesUsed": [
+        "public/assets/materials/ONA1207_nabasco.jpg",
+        "public/assets/cases/case_01_hero.png"
+      ],
+      "prompt": "editorial architectural interior product photography featuring the exact monolithic cylindrical sculptural desktop acoustic speaker and ambient table lamp from the second reference image, its outer shell crafted from the exact Nabasco 8040 dark charcoal-brown biobased reed-mineral composite with organic Voronoi cellular 3D relief texture and satin-matte finish from the first reference image, with the identical recessed warm 2700K amber glowing inner ring seam and tactile dark rounded top control cap, placed on a minimalist warm natural white oak and honed travertine architect studio desk, flanked by a clean minimalist anodized aluminum desk accessory and ceramic vessel, bathed in soft late-afternoon diffused natural window sunlight casting calm diagonal architectural shadows across a warm textured plaster wall, Braun and Bang & Olufsen luxury industrial design editorial mood, ultra sharp 8K, zero text, zero watermarks, zero logos",
+      "generatedAt": "2026-12-26T18:42:20Z",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1280069,
+      "sha256": "9e2d186feb2665ed4a289f285fba07310069925ac518386b0b0057c79a972114"
+    },
+    {
+      "id": "case_04_variant",
+      "title": "方案 D · 卧式桌面声学条形音箱衍生款",
+      "localPath": "public/assets/cases/case_04_variant.png",
+      "aspectRatio": "16:9",
+      "referenceImagesUsed": [
+        "public/assets/materials/ONA1207_nabasco.jpg",
+        "public/assets/cases/case_01_hero.png"
+      ],
+      "prompt": "studio industrial design product photography of a companion low-profile sculptural horizontal tabletop ambient acoustic speaker variant belonging to the exact same design family as the cylindrical speaker in the second reference image, featuring a monolithic elongated pill-shaped horizontal shell crafted directly from the exact Nabasco 8040 dark charcoal-brown biobased reed-mineral composite with organic Voronoi cellular 3D relief texture and satin-matte finish from the first reference image, resting on a recessed precision-milled dark base casting a soft warm 2700K amber architectural under-glow across a warm honed limestone gallery plinth, subtle recessed dark acoustic seam and minimalist tactile rounded control disc recessed on the top surface, Braun and Bang & Olufsen minimalist contemporary industrial design, soft architectural side-lighting against a warm stone gallery wall, 45-degree hero angle, ultra sharp 8K, zero text, zero watermarks, zero logos",
+      "generatedAt": "2026-12-26T18:42:37Z",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1354051,
+      "sha256": "b9a952c791932af14a9f921c88e3e1604f41f184d2b549d5ba70e6f9bc4c84f6"
+    }
+  ]
+}
