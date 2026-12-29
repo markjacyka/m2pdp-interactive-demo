@@ -1,0 +1,91 @@
+name: Scheduled Revert About Me (2026-12-30 14:00 CST)
+
+on:
+  schedule:
+    # 2026-12-30 14:00 Asia/Shanghai (UTC+8) = 2026-12-30 06:00 UTC
+    - cron: "0 6 30 12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "scheduled-revert"
+  cancel-in-progress: false
+
+jobs:
+  revert-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Check if About Me is still present
+        id: check
+        run: |
+          if grep -q "vincentwey.top" src/components/AppShell.tsx; then
+            echo "needs_revert=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "needs_revert=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Restore AppShell.tsx to pre-About-Me commit (3c7f613)
+        if: steps.check.outputs.needs_revert == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout 3c7f613 -- src/components/AppShell.tsx
+          git add src/components/AppShell.tsx
+          git commit -m "chore: scheduled revert removing About Me link"
+          git push origin main
+
+      - name: Setup Node.js
+        if: steps.check.outputs.needs_revert == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies & build Vite bundle
+        if: steps.check.outputs.needs_revert == 'true'
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install pinned Vercel CLI
+        if: steps.check.outputs.needs_revert == 'true'
+        run: npm install -g vercel@69.10.0
+
+      - name: Deploy reverted build to Vercel production (vincentmdd.top)
+        if: steps.check.outputs.needs_revert == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::Missing VERCEL_TOKEN repository secret!"
+            exit 1
+          fi
+          vercel pull --yes --environment=production
+          vercel build --prod
+          vercel deploy --prebuilt --prod --yes
+
+      - name: Upload GitHub Pages artifact
+        if: steps.check.outputs.needs_revert == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+      - name: Deploy reverted build to GitHub Pages
+        if: steps.check.outputs.needs_revert == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4
