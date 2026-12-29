@@ -1,5 +1,5 @@
 import React from "react";
-import { Check, History, LibraryBig, Plus, X } from "lucide-react";
+import { ArrowUpRight, Check, History, LibraryBig, Plus, X } from "lucide-react";
 import {
   MATERIAL_CONTEXT_FOOTER_NOTE,
   type MaterialRecord,
@@ -183,6 +183,36 @@ export const AppShell: React.FC<AppShellProps> = ({
             >
               {isEn ? "Material Library" : "材料库"}
             </button>
+            <a
+              href="https://www.vincentwey.top"
+              style={{
+                height: 34,
+                padding: "0 14px",
+                borderRadius: 7,
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 5,
+                fontSize: 13.5,
+                fontWeight: 500,
+                backgroundColor: "transparent",
+                color: GALLERY_COLORS.inkSecondary,
+                border: "1px solid transparent",
+                textDecoration: "none",
+                whiteSpace: "nowrap",
+                transition: "background-color 0.15s ease, color 0.15s ease",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = GALLERY_COLORS.container;
+                e.currentTarget.style.color = GALLERY_COLORS.inkPrimary;
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "transparent";
+                e.currentTarget.style.color = GALLERY_COLORS.inkSecondary;
+              }}
+            >
+              <span>About Me</span>
+              <ArrowUpRight size={13.5} strokeWidth={2} />
+            </a>
           </nav>
 
           <div
